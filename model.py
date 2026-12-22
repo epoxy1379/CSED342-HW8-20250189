@@ -139,7 +139,7 @@ class GPT(nn.Module):
         # and obtain the raw vocabulary scores using the final linear layer.
         # Output: return logits (B, T, V); do not apply softmax here.
         x = self.drop(token_embeddings+position_embeddings)
-        for b in self.block:
+        for b in self.blocks:
             x = b(x)
         return self.lm_head(x)
         # END_YOUR_CODE: 2c
