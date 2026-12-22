@@ -58,7 +58,11 @@ class CausalSelfAttention(nn.Module):
         # Compute scaled dot-product scores, mask future positions before
         # softmax, apply attention dropout, and aggregate the Value vectors.
         # Output: out (same shape as v). Do not use prebuilt attention.
-        raise NotImplementedError("TODO 2a: masked multi-head attention")
+        score = (q@k.transpose(-2, -1))/math.sqrt(self.head_dim)
+        score = score.masked_fill(~mask, float("-inf"))
+        weight = F.softmax(score, dim = -1)
+        weight = self.attn_dropout(weight)
+        out = weight @ v
         # END_YOUR_CODE: 2a
         out = out.transpose(1, 2).reshape(batch_size, length, embedding_size)
         return self.resid_dropout(self.c_proj(out))
@@ -90,7 +94,10 @@ class Block(nn.Module):
         # Inputs: x, self.attn, self.mlp, self.ln_1, self.ln_2.
         # Perform Add & Norm after attention, then after FeedForward.
         # Output: return updated embeddings (same shape as x).
-        raise NotImplementedError("TODO 2b: Transformer block")
+        h1 = self.ln_1(x+self.attn(x))
+        h2 = self.ln_2(h1+self.mlp(h1)) # 그냥 하나로 해도 되네 바꾸기 귀찮다
+        #postnorm??
+        return h2
         # END_YOUR_CODE: 2b
 
 
@@ -131,7 +138,10 @@ class GPT(nn.Module):
         # Combine the embeddings, apply dropout, pass through the blocks,
         # and obtain the raw vocabulary scores using the final linear layer.
         # Output: return logits (B, T, V); do not apply softmax here.
-        raise NotImplementedError("TODO 2c: GPT forward")
+        x = self.drop(token_embeddings+position_embeddings)
+        for b in self.block:
+            x = b(x)
+        return self.lm_head(x)
         # END_YOUR_CODE: 2c
 
     def num_parameters(self):
