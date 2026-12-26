@@ -18,6 +18,7 @@ Complete this table after training the baseline model (Problem 2). Include the s
 | :--- | ---: | ---: | ---: |
 | Baseline (Problem 2) | 8.20 | 8.07 | 4,902,400 |
 
+
 **Report:** [Final report PDF](report/final_report.pdf) (create the `report/` directory yourself).
 
 **Best checkpoint:** [best.pt](runs/baseline/best.pt)
@@ -133,8 +134,10 @@ Keep the optional model within 5M parameters and use the same dataset and evalua
 
 | Method / change (optional) | Validation PPL ↓ | Parameters |
 | :--- | ---: | ---: |
-| Baseline (Problem 2) | [TODO] | [TODO] |
-| Your experiment | [TODO] | [TODO] |
+| Baseline (Problem 2) | 8.20 | 4,902,400 |
+| Pre-LN + final LayerNorm | 6.81 | 4,902,912 |
+| Pre-LN + final LayerNorm + lr 1e-3 | 5.62 | 4,902,912 |
+| Pre-LN + final LayerNorm + lr 2e-3 | 5.45 | 4,902,912 |
 
 Add rows as needed if you attempt this problem; otherwise, you may omit this table. Make a separate, meaningful commit for each improvement or experiment, and push your changes to GitHub as you work.
 
